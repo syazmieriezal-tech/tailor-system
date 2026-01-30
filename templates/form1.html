@@ -1,0 +1,28 @@
+{% extends "base_staff.html" %}
+{% block content %}
+
+<h2>Find Customer</h2>
+<p class="search-subtitle">Search customer by Customer ID</p>
+
+<div class="search-wrapper">
+
+  <form action="/find_customer" method="post" class="search-box">
+
+    <span class="search-icon">🔍</span>
+
+    <input
+      type="text"
+      name="customer_id"
+      placeholder="Enter Customer ID (e.g. C8)"
+      required
+    >
+
+    <button type="submit">Search</button>
+
+  </form>
+
+  <a href="/list_customer" class="search-back">← Back to Customer List</a>
+
+</div>
+
+{% endblock %}

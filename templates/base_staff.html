@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tailor System - Staff</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/jai.css') }}">
+</head>
+
+<body class="b1">
+
+<div class="layout">
+  <div class="sidebar">
+
+    <div class="logo">
+      <img src="/static/images/logo2.png" alt="Logo">
+    </div>
+
+    <div class="nav-search">
+      <input
+        type="text"
+        id="navbarSearch"
+        placeholder="Search Customer press Enter"
+        onkeydown="handleSearch(event)"
+      >
+    </div>
+
+    <a href="/staff_home" class="{% if request.path == '/staff_home' %}active{% endif %}">
+      HOME
+    </a>
+
+    <a href="/list_customer" class="{% if request.path == '/list_customer' %}active{% endif %}">
+      CUSTOMER LIST
+    </a>
+
+    <a href="/list_booking" class="{% if request.path == '/list_booking' %}active{% endif %}">
+      BOOKING LIST
+    </a>
+
+    <a href="/logout" class="logout">
+      LOGOUT
+    </a>
+
+  </div>
+
+  <main class="page-content">
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+
+<div id="searchOverlay" class="search-overlay">
+  <div class="search-card">
+    <span class="close-btn" onclick="closeSearch()">✖</span>
+    <h3>Customer Details</h3>
+    <div id="searchResultContent"></div>
+  </div>
+</div>
+
+<script>
+function handleSearch(event) {
+  if (event.key === "Enter") {
+    searchCustomer();
+  }
+}
+
+function searchCustomer() {
+  const cid = document.getElementById("navbarSearch").value.trim();
+  const overlay = document.getElementById("searchOverlay");
+  const content = document.getElementById("searchResultContent");
+
+  if (cid === "") return;
+
+  fetch(`/api/find_customer/${cid}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "not_found") {
+        content.innerHTML = "<p class='not-found'>❌ Customer not found</p>";
+      } else {
+        content.innerHTML = `
+          <p><strong>ID:</strong> ${data.id}</p>
+          <p><strong>Name:</strong> ${data.name}</p>
+          <p><strong>Phone:</strong> ${data.phone}</p>
+          <p><strong>Email:</strong> ${data.email}</p>
+        `;
+      }
+      overlay.classList.add("active");
+    });
+}
+
+function closeSearch() {
+  document.getElementById("searchOverlay").classList.remove("active");
+  document.getElementById("navbarSearch").value = "";
+ 
+}
+</script>
+
+</body>
+</html>

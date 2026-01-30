@@ -1,0 +1,65 @@
+{% extends "base_customer.html" %}
+
+{% block content %}
+<div class="main-content">
+
+  <h2>Booking List</h2>
+
+  {% if rows %}
+  <table class="table custom-table">
+
+    <tr>
+      <th>Booking ID</th>
+      <th>Dress Type</th>
+      <th>Size</th>
+      <th>Price (RM)</th>
+      <th>Booking Date</th>
+      <th>Reference Image</th>
+      <th>Update</th>
+      <th>Delete</th>
+    </tr>
+
+    {% for row in rows %}
+    <tr>
+      <td>{{ row[0] }}</td>
+      <td>{{ row[2] }}</td>
+      <td>{{ row[3] }}</td>
+      <td>{{ row[4] }}</td>
+      <td>{{ row[5] }}</td>
+
+      <td>
+        {% if row[6] %}
+          <a href="#img{{ row[0] }}" class="ref-link">View Image</a>
+
+          <!-- Lightbox -->
+          <div id="img{{ row[0] }}" class="lightbox">
+            <a href="#" class="close">&times;</a>
+            <img src="{{ url_for('static', filename='uploads/' + row[6]) }}">
+          </div>
+        {% else %}
+          No Image
+        {% endif %}
+      </td>
+
+      <td>
+        <a href="/editbooking/{{ row[0] }}">
+          <button type="button" class="btnup">Update</button>
+        </a>
+      </td>
+
+      <td>
+        <a href="/deletebooking_customer/{{ row[0] }}"
+           onclick="return confirm('Delete this booking?')">
+          <button type="button" class="btn btn-danger">Delete</button>
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+
+  </table>
+  {% else %}
+    <p class="empty-text">No booking found.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

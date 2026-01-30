@@ -1,0 +1,63 @@
+{% extends "base_staff.html" %}
+
+{% block content %}
+<!-- content sedia ada -->
+
+<div class="main-content">
+  <pre><h2>Booking List</h2></pre>
+
+  <table class="table custom-table">
+<tr>
+<tr>
+  <th>Booking ID</th>
+  <th>Customer ID</th>
+  <th>Dress Type</th>
+  <th>Size</th>
+  <th>Price</th>
+  <th>Booking Date</th>
+  <th>Reference Image</th>
+  <th>Delete</th>
+  <th>Update</th>
+</tr>
+
+
+
+
+</tr>
+{% for row in rows %}
+ <tr>
+   <td>{{row[0]}}</td>
+   <td>{{row[1]}}</td>  
+    <td>{{row[2]}}</td>
+    <td>{{row[3]}}</td>
+    <td>{{row[4]}}</td>
+    <td>{{row[5]}}</td>
+    <td>
+{% if row[6] %}
+  <a href="#img{{ row[0] }}" class="ref-link">View Image</a>
+
+ 
+  <div id="img{{ row[0] }}" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="{{ url_for('static', filename='uploads/' + row[6]) }}">
+  </div>
+{% else %}
+  No Image
+{% endif %}
+
+</td>
+
+
+
+   <td><a href='/deletebooking/{{row[0]}}'> <button type="button" class="btn btn-danger">Delete</button> </a>
+   <td><a href='/editbooking/{{row[0]}}'> <button type="button" class="btnup">Update</button> </a>
+  
+
+ </tr>
+
+
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}

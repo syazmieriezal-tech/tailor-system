@@ -1,0 +1,78 @@
+{% extends "base_customer.html" %}
+
+{% block content %}
+<div class="customer-dashboard">
+
+  <h2 class="page-title">Welcome Customer</h2>
+
+ <h3 class="section-title">Our Fabrics & Pricing</h3>
+<p class="section-subtitle">
+  Discover our fabric selections and pricing
+</p>
+
+<div class="fabric-wrapper">
+
+  <!-- CARD 1 -->
+  <div class="flip-card">
+    <div class="flip-inner">
+
+      <!-- FRONT -->
+      <div class="flip-front">
+        <img src="/static/images/cotton.jpg" alt="Cotton Fabric">
+        <h4>Cotton Fabric</h4>
+      </div>
+
+      <!-- BACK -->
+      <div class="flip-back">
+        <h4>Cotton</h4>
+        <p>Comfortable, breathable, perfect for daily wear.</p>
+        <span class="price">RM 25 / meter</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="flip-card">
+    <div class="flip-inner">
+
+      <div class="flip-front">
+        <img src="/static/images/linen.jpg" alt="Linen Fabric">
+        <h4>Linen Fabric</h4>
+      </div>
+
+      <div class="flip-back">
+        <h4>Linen</h4>
+        <p>Elegant look, cool and suitable for formal wear.</p>
+        <span class="price">RM 35 / meter</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="flip-card">
+    <div class="flip-inner">
+
+      <div class="flip-front">
+        <img src="/static/images/silk.png" alt="Silk Fabric">
+        <h4>Silk Fabric</h4>
+      </div>
+
+      <div class="flip-back">
+        <h4>Silk</h4>
+        <p>Premium fabric for special occasions.</p>
+        <span class="price">RM 55 / meter</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+  </div>
+</div>
+
+
+{% endblock %}

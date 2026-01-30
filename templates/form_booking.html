@@ -1,0 +1,46 @@
+{% extends "base_staff.html" %}
+
+{% block content %}
+<div class="main-content">
+  <pre><h2>Booking Form</h2></pre>
+<form method="POST" action="/updatebooking" enctype="multipart/form-data">
+
+    <input type="hidden" name="status" value="{{ status }}">
+    <input type="hidden" name="booking_id" value="{{ row[0] }}">
+
+    <div class="form-wrapper">
+
+        Customer:<br>
+        <select name="customer_id" required>
+        {% for c in customers %}
+            <option value="{{ c[0] }}" {% if c[0]==row[1] %}selected{% endif %}>
+                {{ c[1] }}
+            </option>
+        {% endfor %}
+        </select><br><br>
+
+        Dress Type:<br>
+        <input class="form-control" type="text" name="dress_type" value="{{ row[2] }}" required><br><br>
+
+        Size:<br>
+        <input class="form-control" type="text" name="size" value="{{ row[3] }}" required><br><br>
+
+        Price:<br>
+        <input class="form-control" type="number" step="0.01" name="price" value="{{ row[4] }}" required><br><br>
+
+        Booking Date:<br>
+        <input class="form-control" type="date" name="booking_date" value="{{ row[5] }}"><br><br>
+
+        <label>Reference Baju</label><br>
+        <input type="file" name="reference_image" accept="image/*"><br><br>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-submit">Submit</button>
+            <a href="/list_booking" class="btn btn-back">Back</a>
+        </div>
+
+    </div>
+</form>
+
+</div>
+{% endblock %}

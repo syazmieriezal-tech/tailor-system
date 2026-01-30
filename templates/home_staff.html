@@ -1,0 +1,47 @@
+{% extends "base_staff.html" %}
+{% block content %}
+
+<h2>Welcome Staff</h2>
+<h2>Tailor Management Dashboard</h2>
+
+<div class="dashboard">
+
+  <!-- HERO CARD -->
+  <div class="hero-card">
+
+    <img src="/static/images/img3.jpg" alt="Tailor Shop">
+
+    <div class="hero-content">
+      <h3>About Our Shop</h3>
+      <p>
+        Kedai tempahan baju profesional menyediakan jahitan custom,
+        alteration dan tempahan pakaian berkualiti tinggi
+        dengan ukuran tepat dan kemasan rapi.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- STATS ROW -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <h4>Total Customers</h4>
+      <span>{{ total_customers }}</span>
+    </div>
+
+    <div class="stat-card">
+      <h4>Total Bookings</h4>
+      <span>{{ total_bookings }}</span>
+    </div>
+
+    <div class="stat-card">
+      <h4>Experience</h4>
+      <span>14 weeks</span>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tailor System - Customer</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/jai.css') }}">
+</head>
+
+<body class="b1">
+
+<div class="layout">
+
+<div class="sidebar">
+
+  <div class="logo">
+    <img src="/static/images/logo2.png" alt="Logo">
+  </div>
+
+  <a href="/customer_home"
+     class="{% if request.path == '/customer_home' %}active{% endif %}">
+     HOME
+  </a>
+
+  <a href="/customer_new_booking"
+     class="{% if request.path == '/customer_new_booking' %}active{% endif %}">
+     NEW BOOKING
+  </a>
+
+  <a href="/my_booking"
+     class="{% if request.path == '/my_booking' %}active{% endif %}">
+     MY BOOKING
+  </a>
+
+  <a href="/logout" class="logout">
+     LOGOUT
+  </a>
+
+</div>
+
+  <!-- CONTENT -->
+  <main class="page-content">
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+
+</body>
+</html>
